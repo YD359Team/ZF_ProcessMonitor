@@ -38,7 +38,6 @@ internal static class RegistrySearch
             {
                 entries.Add(new StartupEntry("Registry", val, Path.Combine(subKey.Name, val)));
             }
-            
         }
         foreach (var entry in HKLM)
         {
