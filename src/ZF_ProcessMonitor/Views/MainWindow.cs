@@ -40,7 +40,7 @@ public partial class MainWindow : Form
 
     private void UpdateStartups()
     {
-        _gridStartup.DataSource = (StartupEntry[])[.. RegistrySearch.Find(), .. AppSearch.Find()];
+        _gridStartup.DataSource = PlatformStartup.Find();
     }
 
     private async Task UpdateProcessesAsync()
@@ -82,9 +82,9 @@ public partial class MainWindow : Form
                     string? bitness = known.Contains(proc.Id) ? null : BitnessOf(proc);
 
                     snapshot.Add(new ProcessSnapshot(
-                        proc.Id, proc.ProcessName, proc.WorkingSet64, bitness, proc.MainWindowTitle, proc.MainWindowHandle));
+                        proc.Id, proc.ProcessName, proc.WorkingSet64, bitness, OperatingSystem.IsWindows() ? proc.MainWindowTitle : string.Empty, OperatingSystem.IsWindows() ? proc.MainWindowHandle : 0));
                 }
-                catch (InvalidOperationException)
+                catch (Exception ex) when (ex is InvalidOperationException or System.ComponentModel.Win32Exception or UnauthorizedAccessException or NotSupportedException)
                 {
                     // exited between the list and the read
                 }
@@ -96,11 +96,13 @@ public partial class MainWindow : Form
 
     private static string BitnessOf(Process proc)
     {
+        if (!OperatingSystem.IsWindows()) return ProcessArchitecture.Read(proc.Id);
+
         try
         {
             // IsWow64Process is true for a 32-bit process on a 64-bit Windows:
             // it runs under WOW64. It used to be shown the other way round
-            _ = Kernel32.IsWow64Process(proc.Handle, out bool wow64);
+            if (!Kernel32.IsWow64Process(proc.Handle, out bool wow64)) return "N/A";
             return wow64 || !Environment.Is64BitOperatingSystem ? "x32" : "x64";
         }
         catch
