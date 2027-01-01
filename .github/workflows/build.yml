@@ -1,4 +1,4 @@
-name: Windows build
+name: Desktop builds
 
 on:
   push:
@@ -21,3 +21,22 @@ jobs:
         run: dotnet restore src/ZF_ProcessMonitorWin/ZF_ProcessMonitorWin.csproj
       - name: Build
         run: dotnet build src/ZF_ProcessMonitorWin/ZF_ProcessMonitorWin.csproj -c Release --no-restore
+
+  linux:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-dotnet@v4
+        with:
+          dotnet-version: '10.0.x'
+      - run: dotnet build src/ZF_ProcessMonitorLinux/ZF_ProcessMonitorLinux.csproj -c Release
+
+  macos:
+    runs-on: macos-26
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-dotnet@v4
+        with:
+          dotnet-version: '10.0.x'
+      - run: dotnet workload install macos
+      - run: dotnet build src/ZF_ProcessMonitorMac/ZF_ProcessMonitorMac.csproj -c Release
