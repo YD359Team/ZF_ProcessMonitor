@@ -2,6 +2,7 @@
   <Folder Name="/src/">
     <Project Path="src/ZF_ProcessMonitor/ZF_ProcessMonitor.csproj" />
     <Project Path="src/ZF_ProcessMonitorWin/ZF_ProcessMonitorWin.csproj" />
+    <Project Path="src/ZF_ProcessMonitorLinux/ZF_ProcessMonitorLinux.csproj" />
   </Folder>
   <Folder Name="/Элементы решения/">
     <File Path="README.md" />
