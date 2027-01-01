@@ -1,0 +1,11 @@
+{
+  "profiles": {
+    "ZF_ProcessMonitorLinux": {
+      "commandName": "Project"
+    },
+    "WSL": {
+      "commandName": "WSL2",
+      "distributionName": ""
+    }
+  }
+}

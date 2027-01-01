@@ -29,5 +29,5 @@ internal static class AppSearch
         return entries.ToArray();
     }
 
-    private record struct PathInfo(string Category, string RootPath);
+    private readonly record struct PathInfo(string Category, string RootPath);
 }
